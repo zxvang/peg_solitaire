@@ -17,20 +17,20 @@ the GUI from the project directory with:
 
 ```bash
 python3 -m venv .venv
-./.venv/bin/python GUI.py
+./.venv/bin/python3 GUI.py
 ```
 
 To verify the installation before launching the GUI:
 
 ```bash
-./.venv/bin/python -c "import tkinter; print(tkinter.TkVersion)"
+./.venv/bin/python3 -c "import tkinter; print(tkinter.TkVersion)"
 ```
 
-VS Code is configured to use `.venv/bin/python` as this workspace's Python
+VS Code is configured to use `.venv/bin/python3` as this workspace's Python
 interpreter. The same interpreter can be used to run the unit tests:
 
 ```bash
-./.venv/bin/python test_unittest.py
+./.venv/bin/python3 test_unittest.py
 ```
 
 ## Playing

@@ -4,7 +4,7 @@
 		{
 			"label": "Run Peg Solitaire",
 			"type": "shell",
-			"command": "./.venv/bin/python",
+			"command": "./.venv/bin/python3",
 			"args": [
 				"GUI.py"
 			],
