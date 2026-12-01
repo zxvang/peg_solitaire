@@ -2,7 +2,7 @@
 
 GitHub link: https://github.com/zxvang/peg_solitaire
 
-Video link: [add link](https://umsystem.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=dfdde275-d86b-4ccc-afa6-b51301498b1e)
+Video link: https://umsystem.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=dfdde275-d86b-4ccc-afa6-b51301498b1e
 
 ## What's new
 
