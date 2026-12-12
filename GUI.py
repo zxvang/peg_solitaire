@@ -158,7 +158,7 @@ class PegSolitaire:
             size_options = {str(size) for size in self.game.BOARD_SIZES}
             if value in size_options:
                 self.size_var.set(value)
-            else:
+            elif value in self.game.BOARD_TYPES:
                 self.type_var.set(value)
 
         self.cancel_pending()

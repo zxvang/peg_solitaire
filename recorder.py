@@ -87,7 +87,6 @@ class GameReplayer:
         if self.is_finished():
             return None
         event = self.events[self.position]
-        self.position += 1
         if event[0] == "MOVE":
             if not self.game.make_move(event[1], event[2]):
                 raise ValueError(f"Recorded move is illegal: {event}")
@@ -95,4 +94,5 @@ class GameReplayer:
             self.game.set_pegs(event[1])
         elif event[0] == "UNDO":
             self.game.undo()
+        self.position += 1
         return event

@@ -7,6 +7,45 @@ from game import AutomatedGame, ManualGame, PegSolitaireGame, create_game
 from recorder import GameRecorder, GameReplayer
 
 
+class TestGuiConfiguration(unittest.TestCase):
+    def test_mode_change_does_not_replace_the_board_type(self):
+        import GUI
+
+        class Value:
+            def __init__(self, initial):
+                self.current = initial
+
+            def get(self):
+                return self.current
+
+            def set(self, value):
+                self.current = value
+
+        class FakeGame:
+            BOARD_SIZES = (5, 7, 9)
+            BOARD_TYPES = ("English", "Hexagon", "Diamond", "European")
+
+        class Widget:
+            def configure(self, **kwargs):
+                for key, value in kwargs.items():
+                    setattr(self, key, value)
+
+        fake = object.__new__(GUI.PegSolitaire)
+        fake.game = FakeGame()
+        fake.size_var = Value("7")
+        fake.type_var = Value("English")
+        fake.mode_var = Value("Manual")
+        fake.replayer = None
+        fake.start_button = Widget()
+        fake.status_label = Widget()
+        fake.cancel_pending = lambda: None
+        fake.draw_board = lambda: None
+
+        GUI.PegSolitaire.configuration_changed(fake, "Automated")
+
+        self.assertEqual(fake.type_var.get(), "English")
+
+
 class TestBoardSetup(unittest.TestCase):
     def test_supported_sizes_are_odd(self):
         self.assertEqual(PegSolitaireGame.BOARD_SIZES, (5, 7, 9))
@@ -292,6 +331,7 @@ class TestRecordAndReplay(unittest.TestCase):
         replayer = GameReplayer(self.path)
         with self.assertRaises(ValueError):
             replayer.step()
+        self.assertEqual(replayer.position, 0)
 
 
 if __name__ == "__main__":
